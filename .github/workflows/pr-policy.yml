@@ -17,6 +17,9 @@ name: pr-policy
 # ready_for_review / converted_to_draft: the title check blocks a WIP-marked title
 # only on a PR that isn't a draft, so a draft/ready flip must re-run it. Without
 # them, a `[WIP]` draft marked ready keeps its stale green verdict.
+#
+# auto_merge_enabled / auto_merge_disabled let pr-policy's `auto-merge` check
+# record which head auto-merge was armed on (rmartz/pr-policy#139).
 
 on:
   pull_request_target:
@@ -30,6 +33,8 @@ on:
         unlabeled,
         ready_for_review,
         converted_to_draft,
+        auto_merge_enabled,
+        auto_merge_disabled,
       ]
 
 permissions:
