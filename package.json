@@ -30,7 +30,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "vercel": "66.6.0"
+    "vercel": "68.6.0"
   },
   "devDependencies": {
     "@actions/expressions": "0.3.62",
