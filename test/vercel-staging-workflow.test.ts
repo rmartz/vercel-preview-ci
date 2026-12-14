@@ -201,6 +201,11 @@ describe('vercel-staging.yml deploy steps', () => {
     expect(steps.some((step) => (step.run ?? '').includes('--prod'))).toBe(false);
   });
 
+  // Without it every build file counts against the account's daily upload cap.
+  it('uploads the prebuilt output as one archive', () => {
+    expect(stepNamed('Deploy prebuilt staging')?.run).toMatch(/vercel deploy .*--archive=tgz/);
+  });
+
   it('aliases the deployed URL to the staging domain, after the deploy', () => {
     const alias = stepNamed('Alias the deployment to the staging domain');
     expect(alias?.if).toBeUndefined();

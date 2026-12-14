@@ -236,11 +236,14 @@ jobs:
 
       # `vercel deploy` prints only the deployment URL on stdout (progress goes
       # to stderr), so stdout is the contract; validate it before using it.
+      # --archive=tgz uploads the output as one archive, not one request per file:
+      # Vercel's free daily upload cap is shared by every project on the account
+      # (docs/decisions.md).
       - name: Deploy prebuilt preview
         id: deploy
         run: |
           set -euo pipefail
-          url=$(vercel deploy --prebuilt --yes --token="$VERCEL_TOKEN" | tail -n 1)
+          url=$(vercel deploy --prebuilt --archive=tgz --yes --token="$VERCEL_TOKEN" | tail -n 1)
           if ! grep -qE '^https://[^[:space:]]+$' <<< "$url"; then
             echo "::error::Could not read a deployment URL from 'vercel deploy' (got '$url')."
             exit 1

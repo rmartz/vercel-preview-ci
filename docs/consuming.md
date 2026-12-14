@@ -151,7 +151,9 @@ field). npm repos need nothing extra. It then runs:
    branch-scoped ones.
 2. `vercel build`, which runs the project's own install and build commands from
    its Vercel settings or `vercel.json`.
-3. `vercel deploy --prebuilt`, which uploads the build output.
+3. `vercel deploy --prebuilt --archive=tgz`, which uploads the build output as a
+   compressed archive
+   ([why](decisions.md#the-build-output-is-uploaded-as-an-archive)).
 
 The repo's `.github/actions/setup` is **not** used. The build is whatever Vercel
 would run, so the preview matches a real Vercel build.

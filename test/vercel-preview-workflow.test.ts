@@ -109,6 +109,11 @@ describe('vercel-preview.yml deploy steps', () => {
     expect(stepNamed('Deploy prebuilt preview')?.run).toContain('vercel deploy --prebuilt');
   });
 
+  // Without it every build file counts against the account's daily upload cap.
+  it('uploads the prebuilt output as one archive', () => {
+    expect(stepNamed('Deploy prebuilt preview')?.run).toMatch(/vercel deploy .*--archive=tgz/);
+  });
+
   // Migrating repos used this marker; keeping it lets the first shared deploy
   // edit their existing comment instead of posting a second one.
   it('keeps the sticky-comment marker the per-repo workflows used', () => {

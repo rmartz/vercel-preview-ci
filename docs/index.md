@@ -22,6 +22,7 @@ deploy, written in [Open Knowledge Format](okf-format.md).
 - [Disabling Git-integration previews](disabling-git-previews.md): the
   `vercel.json` setting that keeps production and drops automatic previews.
 - [Design decisions](decisions.md): reusable workflow vs. composite Action,
-  building in Actions, and where the CLI version is pinned.
+  building in Actions, uploading the output as an archive, and where the CLI
+  version is pinned.
 - [The OKF documentation format](okf-format.md): how these pages are
   structured and validated.
