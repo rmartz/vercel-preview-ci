@@ -93,6 +93,15 @@ describe('docs/golden-pattern.md callers', () => {
     });
   });
 
+  // The "Known limits" claim about staying under Vercel's daily upload cap.
+  it('says both workflows upload an archive, and they do', () => {
+    expect(page).toContain('decisions.md#the-build-output-is-uploaded-as-an-archive');
+    for (const { file } of callerJobs) {
+      const runs = (called(file).jobs?.deploy?.steps ?? []).map((step) => step.run ?? '');
+      expect(runs.filter((run) => /vercel deploy .*--archive=tgz/.test(run))).toHaveLength(1);
+    }
+  });
+
   // docs/gating.md: the preview gate decides which of these deploy.
   it('subscribes the preview caller to every activity type the gate reads', () => {
     expect(byFile('vercel-preview.yml')?.caller.on).toEqual({
