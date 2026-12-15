@@ -1,2 +1,5 @@
+# pnpm 12 fails a frozen install (ERR_PNPM_IGNORED_BUILDS) on any dependency
+# build script not listed here. List each one as true (run) or false (skip).
+# esbuild's postinstall only checks its platform binary, so it is skipped.
 allowBuilds:
   esbuild: false
