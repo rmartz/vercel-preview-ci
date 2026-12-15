@@ -142,6 +142,10 @@ Before pushing, run `ai-pre-push-verify -C <worktree>` and fix every failure.
 - **Pin dependencies** to an exact `major.minor.patch`, and **SHA-pin** every
   third-party GitHub Action with a full `# vX.Y.Z` comment. A `docker://` ref
   pins `@sha256:<digest>`.
+- **Dependency build scripts are opt-in** through `allowBuilds` in
+  `pnpm-workspace.yaml`. pnpm 12 fails a frozen install with
+  `ERR_PNPM_IGNORED_BUILDS` on any build script not listed there, so a
+  dependency bump that adds one needs an entry (`true` or `false`).
 - **Shell in `run:` blocks** starts with `set -euo pipefail` when it has more
   than one command, and reads untrusted event fields (branch names, titles) via
   `env:`, never by interpolating `${{ }}` into the script.
