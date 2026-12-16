@@ -154,5 +154,10 @@ so both pins stay current.
 - **Per-PR aliases stay after the PR closes.** The alias keeps pointing at that
   PR's last preview. Cleanup is tracked in
   [rmartz/vercel-preview-ci#4](https://github.com/rmartz/vercel-preview-ci/issues/4).
+- **Vercel's free daily limits are shared by every project on the account.**
+  Both workflows upload the build as an archive so file uploads stay far below
+  the cap (see
+  [Design decisions](decisions.md#the-build-output-is-uploaded-as-an-archive)).
+  The Hobby limit of 100 deployments a day still applies.
 - **Preview deployment protection applies to staging,** since staging is a
   preview deployment.

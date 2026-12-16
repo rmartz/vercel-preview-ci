@@ -91,8 +91,8 @@ checked out:
    `env-branch` falls back to the default branch. The branch used is written to
    the job summary.
 2. `vercel build`
-3. `vercel deploy --prebuilt`, **without `--prod`**, so it is a preview
-   deployment and never touches the production domains.
+3. `vercel deploy --prebuilt --archive=tgz`, **without `--prod`**, so it is a
+   preview deployment and never touches the production domains.
 4. `vercel alias set <url> <alias-domain>`
 
 ## The staging domain

@@ -1,7 +1,7 @@
 ---
 type: Design
 title: Design decisions
-description: Why the product is a reusable workflow and not a composite Action, why the build runs in Actions with the Vercel CLI, where the CLI version is pinned, and why Git-integration previews are disabled declaratively.
+description: Why the product is a reusable workflow and not a composite Action, why the build runs in Actions with the Vercel CLI, why the build output is uploaded as an archive, where the CLI version is pinned, and why Git-integration previews are disabled declaratively.
 tags: [design, decisions, reusable-workflow, vercel-cli]
 ---
 
@@ -33,6 +33,20 @@ Vercel build remotely. Building in Actions:
 - shows build failures in the PR's checks, next to the rest of CI;
 - needs no Vercel-side switch: the Git integration stays off for previews, and
   the CLI deploy is not subject to it.
+
+## The build output is uploaded as an archive
+
+Both workflows pass `--archive=tgz` to `vercel deploy --prebuilt`. Without it
+the CLI uploads each build file separately, and the Hobby plan allows
+[5,000 uploads a day](https://vercel.com/docs/limits) for the whole account or
+team. A few deploys of one project can then block every project for a day with
+`api-upload-free`. The archive counts as one upload, or a few when the output
+is very large.
+
+The cost is that the CLI can no longer skip files Vercel already has, so every
+deploy sends the whole compressed output, which
+[can be slower](https://vercel.com/docs/cli/deploy#archive). The archive does
+not raise the limit on deployments per day.
 
 ## The CLI version is pinned in package.json
 
