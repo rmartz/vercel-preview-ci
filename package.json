@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@actions/expressions": "0.3.62",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "prettier": "3.10.2",
     "typescript": "7.0.2",
     "vitest": "5.1.2",
