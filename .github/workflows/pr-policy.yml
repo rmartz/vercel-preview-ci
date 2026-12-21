@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: rmartz/pr-policy-action@cd3204d1ed93b788ff4d762670b32d64a74ab32d # v2.0.4
+      - uses: rmartz/pr-policy-action@dc272a156531d836b33de0a10b28661abd15792c # v2.2.0
         with:
           pr: ${{ github.event.pull_request.number }}
           # Retitle a Dependabot linter/formatter bump to ci(...), the type the
