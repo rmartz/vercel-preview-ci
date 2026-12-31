@@ -20,4 +20,4 @@ permissions:
 
 jobs:
   release-check:
-    uses: rmartz/semantic-release-ci/.github/workflows/release-check.yml@8a947cfe920526b9a786004d2fcc3887454cb888 # v6.0.0
+    uses: rmartz/semantic-release-ci/.github/workflows/release-check.yml@d7cdd33e565a8dea9dd187f656422440ebae4cbe # v6.0.2
