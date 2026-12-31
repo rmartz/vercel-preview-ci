@@ -26,5 +26,5 @@ permissions:
 
 jobs:
   bot-automerge:
-    uses: rmartz/bot-automerge-action/.github/workflows/bot-automerge-reusable.yml@7e212be450f79747ef9a895eeefb128286c76720 # v3.0.2
+    uses: rmartz/bot-automerge-action/.github/workflows/bot-automerge-reusable.yml@acbf755716a1afb5d7ae5bd58db7432b92919dfc # v3.0.5
     secrets: inherit
